@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparativa EON Ticket · Mayo 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: #F5F4F0;
+    color: #1a1a18;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  header { margin-bottom: 2rem; }
+  header h1 { font-size: 22px; font-weight: 600; color: #1a1a18; margin-bottom: 4px; }
+  header p { font-size: 13px; color: #888780; }
+
+  .filters {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 1.25rem; align-items: center;
+  }
+  .filters span { font-size: 12px; color: #888780; margin-right: 2px; }
+  .filter-btn {
+    font-size: 12px; padding: 5px 14px;
+    border-radius: 6px; border: 1px solid #D3D1C7;
+    background: #fff; cursor: pointer; color: #5F5E5A;
+    transition: all 0.15s; font-family: inherit;
+  }
+  .filter-btn:hover { background: #F1EFE8; }
+  .filter-btn.active {
+    background: #1a1a18; color: #fff;
+    border-color: #1a1a18; font-weight: 500;
+  }
+
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #D3D1C7; background: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+  col.dim { width: 200px; }
+  col.eon { width: 120px; }
+  col.comp { width: 105px; }
+
+  thead th {
+    padding: 11px 10px; text-align: center; font-weight: 500; font-size: 11.5px;
+    border-bottom: 1.5px solid #D3D1C7; color: #5F5E5A;
+    background: #F8F7F3; position: sticky; top: 0; z-index: 2;
+  }
+  thead th.dim-head { text-align: left; color: #1a1a18; font-size: 12px; }
+  thead th.eon-head {
+    color: #fff; background: #1a1a18; font-size: 12px;
+  }
+  .sub-header { font-size: 10px; font-weight: 400; opacity: 0.7; display: block; margin-top: 2px; }
+
+  .section-row td {
+    padding: 8px 10px 5px;
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em;
+    color: #888780; text-transform: uppercase;
+    background: #F8F7F3;
+    border-top: 1px solid #D3D1C7;
+    border-bottom: 1px solid #E8E6E0;
+  }
+  tr.data-row td {
+    padding: 7px 10px; border-bottom: 0.5px solid #EBEBEA;
+    vertical-align: middle;
+  }
+  tr.data-row:last-child td { border-bottom: none; }
+  tr.data-row:hover td { background: #FAFAF8; }
+  td.dim-cell { font-size: 12.5px; color: #2C2C2A; }
+  td.eon-cell { background: #F8F7F3; }
+  tr.data-row:hover td.eon-cell { background: #F1EFE8; }
+
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500; padding: 3px 8px;
+    border-radius: 5px; white-space: nowrap; width: 100%; text-align: center;
+  }
+  .badge.yes  { background: #E1F5EE; color: #085041; }
+  .badge.par  { background: #FAEEDA; color: #633806; }
+  .badge.no   { background: #FCEBEB; color: #501313; }
+  .badge.road { background: #E6F1FB; color: #0C447C; }
+
+  .legend {
+    display: flex; gap: 16px; margin-top: 1.25rem; flex-wrap: wrap; align-items: center;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5F5E5A; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  footer { margin-top: 1rem; font-size: 11px; color: #B4B2A9; }
+
+  .tag-eon {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    background: #1a1a18; color: #fff; padding: 2px 7px;
+    border-radius: 4px; margin-left: 6px; vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Comparativa de Capacidades <span class="tag-eon">EON Ticket</span> vs Competidores</h1>
+    <p>Mayo 2026 · Confidencial · Fuentes: documentos técnicos EON Ticket (Abr/May 2026) · okticket.mx · mendel.com · versateclatam.com · edenred.mx</p>
+  </header>
+
+  <div class="filters">
+    <span>Filtrar:</span>
+    <button class="filter-btn active" onclick="filterRows('all',this)">Todas las dimensiones</button>
+    <button class="filter-btn" onclick="filterRows('fiscal',this)">Fiscal / CFDI</button>
+    <button class="filter-btn" onclick="filterRows('pago',this)">Instrumento de pago</button>
+    <button class="filter-btn" onclick="filterRows('flujo',this)">Flujo del empleado</button>
+    <button class="filter-btn" onclick="filterRows('tech',this)">Tecnología</button>
+    <button class="filter-btn" onclick="filterRows('vehic',this)">Vehicular</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="main-table">
+      <colgroup>
+        <col class="dim">
+        <col class="eon">
+        <col class="comp"><col class="comp"><col class="comp"><col class="comp"><col class="comp">
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="dim-head">Dimensión</th>
+          <th class="eon-head">EON Ticket<span class="sub-header">Gastos + CFDI auto</span></th>
+          <th>OKticket<span class="sub-header">Viáticos SaaS</span></th>
+          <th>Mendel<span class="sub-header">Gastos + Tarjeta + AI</span></th>
+          <th>VersaFLEET<span class="sub-header">Flotillas</span></th>
+          <th>VersaPROFIT<span class="sub-header">Tarjeta corp.</span></th>
+          <th>Edenred<span class="sub-header">Fintech + beneficios</span></th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+
+        <!-- POSICIONAMIENTO -->
+        <tr class="section-row" data-cat="all"><td colspan="7">Posicionamiento</td></tr>
+        <tr class="data-row" data-cat="all">
+          <td class="dim-cell">Foco principal</td>
+          <td class="eon-cell" style="font-size:11px;text-align:center;color:#2C2C2A">Gastos corp. + CFDI automático</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Viáticos SaaS · ERPs cert.</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Gastos + Tarjeta + Viajes</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Flotillas / combustible</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Tarjeta corp. general</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Tarjeta + beneficios emp.</td>
+        </tr>
+        <tr class="data-row" data-cat="all">
+          <td class="dim-cell">Modelo de ingreso</td>
+          <td class="eon-cell" style="font-size:11px;text-align:center;color:#2C2C2A">SaaS por asiento / mes</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">SaaS por usuario</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">SaaS + fee transacción</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Tarjeta + crédito + fee</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Tarjeta + crédito + fee</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Prepago + fee plataforma</td>
+        </tr>
+        <tr class="data-row" data-cat="all">
+          <td class="dim-cell">Precio referencial</td>
+          <td class="eon-cell" style="font-size:11px;text-align:center;color:#2C2C2A">— (consultar)</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Free / Lite / Corporate</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">$10K–$40K MXN/mes (ref. 2021)</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Cotización personalizada</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Cotización personalizada</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">Cotización personalizada</td>
+        </tr>
+        <tr class="data-row" data-cat="all">
+          <td class="dim-cell">Presencia / tracción</td>
+          <td class="eon-cell" style="font-size:11px;text-align:center;color:#2C2C2A">México · startup</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">MX+ES+PT+FR · 900 emp.</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">MX+AR+CL · 500 emp. · $60M raised</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">MX / LATAM</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">MX / LATAM</td>
+          <td style="font-size:11px;text-align:center;color:#5F5E5A">44 países · 60M usuarios</td>
+        </tr>
+
+        <!-- PAGO -->
+        <tr class="section-row" data-cat="pago"><td colspan="7">Instrumento de pago</td></tr>
+        <tr class="data-row" data-cat="pago"><td class="dim-cell">Tarjeta propia</td><td class="eon-cell"><span class="badge road">Roadmap 12 meses</span></td><td><span class="badge yes">✓ OKT Card</span></td><td><span class="badge yes">✓ Visa (MX + AR)</span></td><td><span class="badge yes">✓ Visa gasolineras</span></td><td><span class="badge yes">✓ Visa general</span></td><td><span class="badge yes">✓ Mastercard</span></td></tr>
+        <tr class="data-row" data-cat="pago"><td class="dim-cell">Línea de crédito</td><td class="eon-cell"><span class="badge no">✗ No</span></td><td><span class="badge par">⚠ Parcial</span></td><td><span class="badge par">⚠ Parcial</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Hasta 30 días</span></td><td><span class="badge par">⚠ Prepago / crédito</span></td></tr>
+        <tr class="data-row" data-cat="pago"><td class="dim-cell">Enforcement real en tarjeta</td><td class="eon-cell"><span class="badge par">⚠ Solo lógico</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td></tr>
+        <tr class="data-row" data-cat="pago"><td class="dim-cell">Dispersión SPEI reembolsos</td><td class="eon-cell"><span class="badge road">Roadmap 6 meses</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge par">⚠ Vía banca cliente</span></td><td><span class="badge no">✗ No aplica</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td></tr>
+        <tr class="data-row" data-cat="pago"><td class="dim-cell">Retiro ATM</td><td class="eon-cell"><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge yes">✓ Configurable</span></td></tr>
+
+        <!-- FISCAL -->
+        <tr class="section-row" data-cat="fiscal"><td colspan="7">Fiscal y contable — diferenciador EON Ticket</td></tr>
+        <tr class="data-row" data-cat="fiscal"><td class="dim-cell">CFDI automático (motor propio)</td><td class="eon-cell"><span class="badge yes">✓ 37 portales</span></td><td><span class="badge par">⚠ Reclamo vía SAT</span></td><td><span class="badge par">⚠ Foto → descarga SAT</span></td><td><span class="badge par">⚠ Solo combustible</span></td><td><span class="badge no">✗ No nativo</span></td><td><span class="badge par">⚠ Vía correo</span></td></tr>
+        <tr class="data-row" data-cat="fiscal"><td class="dim-cell">Navega portales de proveedores</td><td class="eon-cell"><span class="badge yes">✓ browser-use + Claude</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td></tr>
+        <tr class="data-row" data-cat="fiscal"><td class="dim-cell">Validación SAT en tiempo real</td><td class="eon-cell"><span class="badge yes">✓ Sí</span></td><td><span class="badge par">⚠ Parcial</span></td><td><span class="badge par">⚠ Al recibir CFDI</span></td><td><span class="badge par">⚠ Parcial</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge par">⚠ Al recibir</span></td></tr>
+        <tr class="data-row" data-cat="fiscal"><td class="dim-cell">Deducibilidad 100% gasto general</td><td class="eon-cell"><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge par">⚠ Parcial</span></td><td><span class="badge par">⚠ Solo combustible</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge par">⚠ CFDI único</span></td></tr>
+        <tr class="data-row" data-cat="fiscal"><td class="dim-cell">Export contable (CONTPAQi / SAP / Aspel)</td><td class="eon-cell"><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí (ERPs cert.)</span></td><td><span class="badge yes">✓ SAP · Oracle</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge par">⚠ Operativo</span></td></tr>
+
+        <!-- FLUJO EMPLEADO -->
+        <tr class="section-row" data-cat="flujo"><td colspan="7">Flujo del empleado</td></tr>
+        <tr class="data-row" data-cat="flujo"><td class="dim-cell">Captura ticket OCR + IA (~15 seg)</td><td class="eon-cell"><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí (PelAIo OCR)</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No nativo</span></td></tr>
+        <tr class="data-row" data-cat="flujo"><td class="dim-cell">Captura por WhatsApp</td><td class="eon-cell"><span class="badge yes">✓ Claude Agent SDK</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td></tr>
+        <tr class="data-row" data-cat="flujo"><td class="dim-cell">Viáticos per-diem</td><td class="eon-cell"><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td></tr>
+        <tr class="data-row" data-cat="flujo"><td class="dim-cell">Anticipos de viaje</td><td class="eon-cell"><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td></tr>
+        <tr class="data-row" data-cat="flujo"><td class="dim-cell">Hojas de gastos / rendición</td><td class="eon-cell"><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge par">⚠ Básico</span></td><td><span class="badge par">⚠ Parcial</span></td></tr>
+        <tr class="data-row" data-cat="flujo"><td class="dim-cell">Viajes corporativos (reservas)</td><td class="eon-cell"><span class="badge no">✗ No</span></td><td><span class="badge par">⚠ Módulo travel</span></td><td><span class="badge yes">✓ Mendel Viajes</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td></tr>
+        <tr class="data-row" data-cat="flujo"><td class="dim-cell">Beneficios empleado</td><td class="eon-cell"><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge yes">✓ Comida/transp/gift</span></td></tr>
+
+        <!-- VEHICULAR -->
+        <tr class="section-row" data-cat="vehic"><td colspan="7">Gestión vehicular — diferenciador VersaFLEET</td></tr>
+        <tr class="data-row" data-cat="vehic"><td class="dim-cell">GPS integrado</td><td class="eon-cell"><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge yes">✓ Versatec GPS</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td></tr>
+        <tr class="data-row" data-cat="vehic"><td class="dim-cell">Rendimiento litros/km</td><td class="eon-cell"><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td></tr>
+        <tr class="data-row" data-cat="vehic"><td class="dim-cell">Mantenimiento vehicular</td><td class="eon-cell"><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge par">⚠ Red agencias</span></td></tr>
+        <tr class="data-row" data-cat="vehic"><td class="dim-cell">TAG peaje</td><td class="eon-cell"><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge yes">✓ Sí</span></td></tr>
+        <tr class="data-row" data-cat="vehic"><td class="dim-cell">Kilometraje del empleado</td><td class="eon-cell"><span class="badge yes">✓ Con cálculo auto</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge yes">✓ Validado gasolinera</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td></tr>
+
+        <!-- TECNOLOGIA -->
+        <tr class="section-row" data-cat="tech"><td colspan="7">Tecnología y compliance</td></tr>
+        <tr class="data-row" data-cat="tech"><td class="dim-cell">IA proactiva / detección anomalías</td><td class="eon-cell"><span class="badge yes">✓ Motor scoring</span></td><td><span class="badge par">⚠ OCR + alertas</span></td><td><span class="badge yes">✓ Mendel AI agents</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge no">✗ No</span></td></tr>
+        <tr class="data-row" data-cat="tech"><td class="dim-cell">API pública documentada</td><td class="eon-cell"><span class="badge yes">✓ 131 endpoints</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge par">⚠ Parcial</span></td><td><span class="badge no">✗ No doc.</span></td><td><span class="badge no">✗ No doc.</span></td><td><span class="badge par">⚠ Operativo</span></td></tr>
+        <tr class="data-row" data-cat="tech"><td class="dim-cell">Multi-empresa / SSO / MFA</td><td class="eon-cell"><span class="badge yes">✓ SAML · OAuth · MFA</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge par">⚠ Parcial</span></td><td><span class="badge no">✗ No doc.</span></td><td><span class="badge no">✗ No doc.</span></td><td><span class="badge no">✗ No doc.</span></td></tr>
+        <tr class="data-row" data-cat="tech"><td class="dim-cell">SOC2 / GDPR / audit trail</td><td class="eon-cell"><span class="badge yes">✓ Sí</span></td><td><span class="badge par">⚠ Gartner Best Value</span></td><td><span class="badge par">⚠ PCI-DSS</span></td><td><span class="badge par">⚠ PCI-DSS</span></td><td><span class="badge par">⚠ PCI-DSS</span></td><td><span class="badge par">⚠ PCI-DSS · CNBV</span></td></tr>
+        <tr class="data-row" data-cat="tech"><td class="dim-cell">Presupuestos con enforcement</td><td class="eon-cell"><span class="badge yes">✓ Duro por categoría</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge par">⚠ Por tarjeta</span></td><td><span class="badge par">⚠ Por tarjeta</span></td><td><span class="badge par">⚠ Por tarjeta</span></td></tr>
+        <tr class="data-row" data-cat="tech"><td class="dim-cell">App móvil</td><td class="eon-cell"><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td></tr>
+        <tr class="data-row" data-cat="tech"><td class="dim-cell">Dashboard en tiempo real</td><td class="eon-cell"><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td><td><span class="badge yes">✓ Sí</span></td></tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="dot" style="background:#1D9E75"></div><span>✓ Disponible y operativo</span></div>
+    <div class="legend-item"><div class="dot" style="background:#BA7517"></div><span>⚠ Parcial o limitado</span></div>
+    <div class="legend-item"><div class="dot" style="background:#E24B4A"></div><span>✗ No disponible</span></div>
+    <div class="legend-item"><div class="dot" style="background:#378ADD"></div><span>Roadmap (fecha estimada en celda)</span></div>
+  </div>
+
+  <footer>
+    Fuentes: documentos técnicos EON Ticket (Abr/May 2026) · versateclatam.com · edenred.mx · edenredfintech.mx · okticket.mx · mendel.com · mundocontact.com
+  </footer>
+</div>
+
+<script>
+function filterRows(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#tbody tr').forEach(function(row) {
+    if (cat === 'all') { row.style.display = ''; return; }
+    var rc = row.dataset.cat;
+    row.style.display = (rc === cat || rc === 'all') ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
